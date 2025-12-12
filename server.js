@@ -39,7 +39,7 @@ function connectMongoDB(){
  .catch(err => console.error('❌ MongoDB connection error:', err));
 }
 
-app.use("/", (req, res, next) => {
+app.use((req, res, next) => {
   if (!isConnected) {
     connectMongoDB();
   }
